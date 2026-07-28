@@ -1,0 +1,39 @@
+# application.yml
+#
+# Central configuration file for the Spring Boot application. Spring Boot
+# reads this automatically at startup (no wiring needed) because it's named
+# "application.yml" and sits in src/main/resources.
+
+spring:
+  application:
+    # Just a label used in logs; doesn't affect behavior.
+    name: gqldemo
+
+  datasource:
+    # JDBC connection string: protocol + host:port + database name.
+    # This must match the Postgres container in docker-compose.yml
+    # (port 5432, database name "gqldemo").
+    url: jdbc:postgresql://localhost:5432/gqldemo
+    username: gqldemo
+    password: gqldemo
+
+  jpa:
+    hibernate:
+      # "update" tells Hibernate (the JPA implementation Spring Boot uses) to
+      # automatically create/alter database tables to match our @Entity
+      # classes (like Book.java) on startup. This is convenient for learning
+      # and local development, but is NOT recommended for production —
+      # there, you'd use a migration tool like Flyway or Liquibase instead,
+      # so schema changes are explicit, reviewed, and reversible.
+      ddl-auto: update
+    show-sql: true # Prints every SQL statement Hibernate runs to the console — great for learning what's happening under the hood.
+    properties:
+      hibernate:
+        format_sql: true # Pretty-prints the SQL above, instead of one long line.
+
+  graphql:
+    graphiql:
+      # GraphiQL is a browser-based, interactive GraphQL IDE. Enabling it
+      # gives us a UI at http://localhost:8080/graphiql to write and run
+      # queries/mutations by hand, with autocomplete from our schema.
+      enabled: true

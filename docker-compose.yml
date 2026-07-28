@@ -1,0 +1,43 @@
+# docker-compose.yml
+#
+# This file tells Docker how to run a PostgreSQL database container for this
+# project. You run it with `docker compose up -d` (the "-d" means "detached",
+# i.e. run in the background). It gives us a real, disposable Postgres server
+# on your machine without installing Postgres directly on Windows.
+
+services:
+  # The name of our one and only service/container. Spring Boot will connect
+  # to it over localhost:5432 (see src/main/resources/application.yml).
+  postgres:
+    # Use the official Postgres image, major version 16, from Docker Hub.
+    image: postgres:16
+
+    # Give the container a friendly, fixed name (instead of a random one)
+    # so it's easy to find with `docker ps` or `docker logs gqldemo-postgres`.
+    container_name: gqldemo-postgres
+
+    # Environment variables that the official postgres image reads on first
+    # startup to create the initial database, user, and password.
+    # These are simple/plain values because this is a local learning project,
+    # not a production system — never do this for a real deployment.
+    environment:
+      POSTGRES_DB: gqldemo
+      POSTGRES_USER: gqldemo
+      POSTGRES_PASSWORD: gqldemo
+
+    # Map port 5432 inside the container to port 5432 on your machine
+    # ("host:container"). This lets Spring Boot (running directly on Windows,
+    # outside Docker) reach Postgres at localhost:5432.
+    ports:
+      - "5432:5432"
+
+    # A "named volume" is Docker's way of persisting data on disk so that
+    # your books survive a `docker compose down` / restart of the container.
+    # Without this, all data would be wiped every time the container restarts.
+    volumes:
+      - gqldemo-postgres-data:/var/lib/postgresql/data
+
+# Declares the named volume referenced above. Docker manages the actual
+# storage location on your machine for you.
+volumes:
+  gqldemo-postgres-data:

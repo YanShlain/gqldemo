@@ -1,0 +1,97 @@
+# schema.graphqls
+#
+# This is the GraphQL Schema Definition Language (SDL) file. It describes
+# the *shape* of the API: what types exist, what fields they have, and what
+# queries/mutations a client is allowed to ask for. Spring for GraphQL scans
+# src/main/resources/graphql/**/*.graphqls automatically at startup and uses
+# this file to know what requests are valid — it's the contract between the
+# server and any client (GraphiQL, a web app, etc).
+#
+# This schema is adapted from the official GraphQL.org "Star Wars" tutorial
+# (https://graphql.org/learn/introduction/), backed by a real Postgres
+# database instead of the tutorial's hardcoded in-memory data.
+
+# An enum restricts a field to one of a fixed set of named values. These
+# are the three original trilogy episodes.
+enum Episode {
+  NEWHOPE
+  EMPIRE
+  JEDI
+}
+
+# Used by Starship.length(unit:) below, to pick which unit the length is
+# returned in.
+enum LengthUnit {
+  METER
+  FOOT
+}
+
+# "Character" is a GraphQL *interface*, not a concrete type — it declares a
+# set of fields that every implementing type (Human, Droid) must also
+# expose. A field typed as "Character" or "[Character]" can hold either a
+# Human or a Droid at runtime; a client can ask for interface-only fields
+# directly, or use a fragment like "... on Human { totalCredits }" to reach
+# fields that only exist on one implementing type.
+interface Character {
+  id: ID!
+  name: String!
+  # A character's friends are themselves characters (self-referential).
+  friends: [Character]
+  appearsIn: [Episode]!
+}
+
+type Human implements Character {
+  id: ID!
+  name: String!
+  friends: [Character]
+  appearsIn: [Episode]!
+  # Fields below this line are Human-specific — not on the Character
+  # interface, so only reachable when a query knows it has a Human (either
+  # because it called the "human"/"humans" query directly, or used a
+  # "... on Human { ... }" fragment inside a Character-typed field).
+  starships: [Starship]
+  totalCredits: Int
+}
+
+type Droid implements Character {
+  id: ID!
+  name: String!
+  friends: [Character]
+  appearsIn: [Episode]!
+  # Droid-specific field, same idea as Human.starships/totalCredits above.
+  primaryFunction: String
+}
+
+type Starship {
+  id: ID!
+  name: String!
+  # "unit" has a default value (METER), so a client can write just
+  # "length" and still get a sensible result without specifying it.
+  length(unit: LengthUnit = METER): Float
+}
+
+# The "Query" type lists every read-only operation a client can perform.
+# Every field here corresponds to a Java method annotated with
+# @QueryMapping (see StarWarsGraphQlController.java).
+type Query {
+  # Mirrors the original tutorial's hero resolver: asking for the hero of
+  # the EMPIRE episode returns Luke Skywalker; asking for any other episode
+  # (or omitting the argument entirely, since it's optional) returns R2-D2.
+  hero(episode: Episode): Character
+
+  human(id: ID!): Human
+  droid(id: ID!): Droid
+
+  # List queries — return every row of each kind currently in the database.
+  characters: [Character!]!
+  humans: [Human!]!
+  droids: [Droid!]!
+  starships: [Starship!]!
+}
+
+# The "Mutation" type lists every operation that changes data. Every field
+# here corresponds to a Java method annotated with @MutationMapping.
+type Mutation {
+  createHuman(name: String!, totalCredits: Int): Human
+  createDroid(name: String!, primaryFunction: String): Droid
+}
