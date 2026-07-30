@@ -96,4 +96,5 @@ type Query {
 type Mutation {
   createHuman(name: String!, totalCredits: Int, homePlanet: String): Human
   createDroid(name: String!, primaryFunction: String): Droid
+  deleteHuman(id: ID!): Boolean
 }

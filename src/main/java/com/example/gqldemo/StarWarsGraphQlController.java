@@ -130,4 +130,13 @@ public class StarWarsGraphQlController {
     public Droid createDroid(@Argument String name, @Argument String primaryFunction) {
         return droidRepository.save(new Droid(name, primaryFunction));
     }
+
+    @MutationMapping
+    public Boolean deleteHuman(@Argument Long id) {
+        if (humanRepository.existsById(id)) {
+            humanRepository.deleteById(id);
+            return true;   
+        }
+        return false;
+    }
 }
