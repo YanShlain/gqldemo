@@ -51,9 +51,9 @@ public class StarWarsDataSeeder implements CommandLineRunner {
         // already exist in the database before the relationship itself can
         // be persisted, so friends/starships have to be a separate step
         // that happens after everyone already has an id (see Step 3).
-        Human luke = humanRepository.save(new Human("Luke Skywalker", 10));
-        Human leia = humanRepository.save(new Human("Leia Organa", 5000));
-        Human han = humanRepository.save(new Human("Han Solo", 5000));
+        Human luke = humanRepository.save(new Human("Luke Skywalker", 10, "Tatooine"));
+        Human leia = humanRepository.save(new Human("Leia Organa", 5000, "Alderaan"));
+        Human han = humanRepository.save(new Human("Han Solo", 5000, "Corellia"));
         Droid r2d2 = droidRepository.save(new Droid("R2-D2", "Astromech"));
         Droid c3po = droidRepository.save(new Droid("C-3PO", "Protocol"));
 

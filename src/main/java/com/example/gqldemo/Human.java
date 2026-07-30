@@ -24,6 +24,8 @@ import jakarta.persistence.ManyToMany;
 public class Human extends Character {
 
     private Integer totalCredits;
+    private String homePlanet; // the home planet of the human
+
 
     /**
      * Which starships this human has piloted/owned. A separate many-to-many
@@ -41,9 +43,19 @@ public class Human extends Character {
     public Human() {
     }
 
+    /**
+     * Overload for when the home planet isn't known — delegates to the
+     * full constructor with homePlanet set to null (matching the schema's
+     * "homePlanet: String" being optional; see schema.graphqls).
+     */
     public Human(String name, Integer totalCredits) {
+        this(name, totalCredits, null);
+    }
+
+    public Human(String name, Integer totalCredits, String homePlanet) {
         super(name);
         this.totalCredits = totalCredits;
+        this.homePlanet = homePlanet;
     }
 
     public Integer getTotalCredits() {
@@ -60,5 +72,13 @@ public class Human extends Character {
 
     public void setStarships(List<Starship> starships) {
         this.starships = starships;
+    }
+
+    public String getHomePlanet() {
+        return homePlanet;
+    }
+
+    public void setHomePlanet(String homePlanet) {
+        this.homePlanet = homePlanet;
     }
 }

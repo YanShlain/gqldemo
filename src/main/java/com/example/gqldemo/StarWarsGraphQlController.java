@@ -119,8 +119,11 @@ public class StarWarsGraphQlController {
     }
 
     @MutationMapping
-    public Human createHuman(@Argument String name, @Argument Integer totalCredits) {
-        return humanRepository.save(new Human(name, totalCredits));
+    public Human createHuman(@Argument String name, @Argument Integer totalCredits, @Argument String homePlanet) {
+        // homePlanet is optional in the schema (no "!"), so Spring for GraphQL
+        // passes null here when the client omits it — the 3-arg Human
+        // constructor handles that directly, no extra null-check needed.
+        return humanRepository.save(new Human(name, totalCredits, homePlanet));
     }
 
     @MutationMapping

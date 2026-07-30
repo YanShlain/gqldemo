@@ -51,6 +51,8 @@ type Human implements Character {
   # "... on Human { ... }" fragment inside a Character-typed field).
   starships: [Starship]
   totalCredits: Int
+  homePlanet: String # This is an optional field, so it can be null if the character's home planet is unknown.
+
 }
 
 type Droid implements Character {
@@ -92,6 +94,6 @@ type Query {
 # The "Mutation" type lists every operation that changes data. Every field
 # here corresponds to a Java method annotated with @MutationMapping.
 type Mutation {
-  createHuman(name: String!, totalCredits: Int): Human
+  createHuman(name: String!, totalCredits: Int, homePlanet: String): Human
   createDroid(name: String!, primaryFunction: String): Droid
 }
