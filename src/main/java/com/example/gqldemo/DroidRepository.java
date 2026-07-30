@@ -1,5 +1,7 @@
 package com.example.gqldemo;
 
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
@@ -7,4 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
  * ("WHERE character_type = 'DROID'") instead.
  */
 public interface DroidRepository extends JpaRepository<Droid, Long> {
+
+    public Optional<Droid> findByName(String name);
+
 }

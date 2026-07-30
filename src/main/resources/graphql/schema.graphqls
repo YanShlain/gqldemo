@@ -89,6 +89,8 @@ type Query {
   humans: [Human!]!
   droids: [Droid!]!
   starships: [Starship!]!
+
+  droidByName(name: String!): Droid
 }
 
 # The "Mutation" type lists every operation that changes data. Every field

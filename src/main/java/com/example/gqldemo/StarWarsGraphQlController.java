@@ -91,6 +91,12 @@ public class StarWarsGraphQlController {
         return starshipRepository.findAll();
     }
 
+    @QueryMapping
+    public Droid droidByName(@Argument String name) {
+        return droidRepository.findByName(name).orElse(null);
+    }
+
+
     /**
      * Handles "Starship.length(unit: LengthUnit = METER): Float" —
      * {@code @SchemaMapping(typeName = "Starship", field = "length")}
@@ -130,6 +136,8 @@ public class StarWarsGraphQlController {
     public Droid createDroid(@Argument String name, @Argument String primaryFunction) {
         return droidRepository.save(new Droid(name, primaryFunction));
     }
+
+
 
     @MutationMapping
     public Boolean deleteHuman(@Argument Long id) {
